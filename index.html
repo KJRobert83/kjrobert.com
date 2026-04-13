@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KJ Robert — Nobody Is Coming</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --black: #060606;
+      --near-black: #0e0d0b;
+      --offwhite: #ede8df;
+      --gold: #c9a84c;
+      --gold-bright: #e8d5a0;
+      --gold-dim: rgba(201,168,76,0.25);
+      --dim: #7a7670;
+      --text-body: #c8c3b8;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--offwhite);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 35% at 50% 68%, rgba(201,168,76,0.2) 0%, transparent 70%),
+        radial-gradient(ellipse 30% 18% at 50% 70%, rgba(232,213,160,0.12) 0%, transparent 60%),
+        linear-gradient(to bottom, #04040a 0%, #0a0a10 25%, #141010 50%, #1a150d 65%, #0d0b07 82%, #060606 100%);
+    }
+    .hero-roads {
+      position: absolute; bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 100%; height: 55%; z-index: 1;
+    }
+    .hero-light {
+      position: absolute; bottom: 30%; left: 50%;
+      transform: translateX(-50%); z-index: 2;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(232,213,160,0.55) 0%, rgba(201,168,76,0.25) 18%, rgba(201,168,76,0.06) 45%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(10px);
+    }
+    .hero-light::after {
+      content: '';
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 70px; height: 70px;
+      background: radial-gradient(circle, #fff8e0 0%, rgba(232,213,160,0.7) 40%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(3px);
+    }
+    .hero-content {
+      position: relative; z-index: 10;
+      text-align: center; padding: 2rem;
+      animation: fadeUp 1.6s cubic-bezier(0.16,1,0.3,1) forwards;
+      opacity: 0; margin-top: -8vh;
+    }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(40px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .hero-tagline {
+      font-family: 'Inter', sans-serif; font-weight: 400;
+      font-size: 0.68rem; letter-spacing: 0.45em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 2rem; opacity: 0.85;
+    }
+    .hero-title {
+      font-family: 'Cinzel', serif; font-weight: 900;
+      font-size: clamp(3.8rem, 12vw, 9rem);
+      letter-spacing: 0.04em; line-height: 0.88;
+      color: var(--offwhite);
+      text-shadow: 0 0 80px rgba(201,168,76,0.18), 0 2px 40px rgba(0,0,0,0.8);
+      margin-bottom: 0.6rem;
+    }
+    .hero-title .gold-line {
+      color: var(--gold);
+      text-shadow: 0 0 40px rgba(201,168,76,0.4), 0 0 80px rgba(201,168,76,0.15);
+    }
+    .hero-subtitle {
+      display: flex; align-items: center; justify-content: center;
+      gap: 1rem; margin: 1.6rem 0 1.8rem;
+    }
+    .hero-subtitle span {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.58rem, 1.5vw, 0.8rem);
+      letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--text-body);
+    }
+    .hero-subtitle::before, .hero-subtitle::after {
+      content: ''; flex: 1; max-width: 80px; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold));
+    }
+    .hero-subtitle::after { background: linear-gradient(to left, transparent, var(--gold)); }
+    .hero-author {
+      font-family: 'Cinzel', serif; font-weight: 400;
+      font-size: clamp(0.72rem, 2vw, 0.95rem);
+      letter-spacing: 0.5em; text-transform: uppercase;
+      color: var(--gold-bright); margin-bottom: 3rem; opacity: 0.65;
+    }
+    .cta-group {
+      display: flex; gap: 1rem;
+      justify-content: center; flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block; padding: 1rem 2.4rem;
+      font-family: 'Cinzel', serif; font-size: 0.7rem;
+      font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; text-decoration: none;
+      transition: all 0.3s ease; cursor: pointer;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    }
+    .btn-primary { background: var(--gold); color: #080600; }
+    .btn-primary:hover { background: var(--gold-bright); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.3); }
+    .btn-ghost { background: transparent; color: var(--offwhite); border: 1px solid rgba(240,236,228,0.2); }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+    .scroll-down {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%); z-index: 10;
+      display: flex; flex-direction: column;
+      align-items: center; gap: 0.6rem;
+      animation: breathe 3s ease-in-out infinite;
+    }
+    @keyframes breathe {
+      0%,100% { opacity:0.3; transform:translateX(-50%) translateY(0); }
+      50% { opacity:0.8; transform:translateX(-50%) translateY(6px); }
+    }
+    .scroll-down span { font-size: 0.58rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--dim); }
+    .scroll-arrow { width: 1px; height: 48px; background: linear-gradient(to bottom, var(--gold-dim), transparent); }
+
+    /* SECTIONS */
+    .section-wrap { max-width: 1000px; margin: 0 auto; padding: 8rem 2rem; }
+    .section-label {
+      display: flex; align-items: center; gap: 1.2rem;
+      font-family: 'Inter', sans-serif; font-size: 0.62rem;
+      letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 3rem;
+    }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--gold-dim); }
+
+    /* BOOK */
+    .book-grid { display: grid; grid-template-columns: 200px 1fr; gap: 5rem; align-items: start; }
+    @media (max-width: 680px) { .book-grid { grid-template-columns: 1fr; gap: 3rem; } }
+    .book-cover-img { width: 100%; border: 1px solid var(--gold-dim); box-shadow: 16px 16px 60px rgba(0,0,0,0.7), 0 0 40px rgba(201,168,76,0.08); display: block; }
+    .book-info h2 { font-family: 'Cinzel', serif; font-weight: 900; font-size: clamp(2rem, 5vw, 3rem); line-height: 1; letter-spacing: 0.04em; color: var(--offwhite); margin-bottom: 0.5rem; }
+    .book-info h2 em { display: block; color: var(--gold); font-style: normal; }
+    .book-sub {
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: 1rem; color: var(--gold); letter-spacing: 0.15em;
+      margin: 1rem 0 2rem; display: flex; align-items: center; gap: 0.8rem;
+    }
+    .book-sub::before, .book-sub::after { content: '—'; color: var(--gold-dim); }
+    .book-desc { font-family: 'Cormorant Garamond', serif; font-size: 1.12rem; line-height: 2; color: var(--text-body); margin-bottom: 1.5rem; }
+    .book-desc strong { color: var(--offwhite); font-weight: 600; }
+    .book-meta { display: flex; gap: 2.5rem; margin: 2.5rem 0 3rem; flex-wrap: wrap; }
+    .meta-item { border-left: 2px solid var(--gold); padding-left: 1rem; }
+    .meta-label { font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--dim); margin-bottom: 0.3rem; }
+    .meta-value { font-family: 'Cinzel', serif; font-size: 0.9rem; color: var(--offwhite); }
+
+    /* QUOTE */
+    .quote-section {
+      background: linear-gradient(to bottom, #0e0d0b, #0a0906, #0e0d0b);
+      border-top: 1px solid var(--gold-dim); border-bottom: 1px solid var(--gold-dim);
+      padding: 7rem 2rem; text-align: center; position: relative; overflow: hidden;
+    }
+    .quote-section::before {
+      content: '\201C'; position: absolute; top: -2rem; left: 50%;
+      transform: translateX(-50%); font-family: 'Cinzel', serif;
+      font-size: 20rem; color: rgba(201,168,76,0.04); line-height: 1; pointer-events: none;
+    }
+    .quote-section blockquote {
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-weight: 300; font-size: clamp(1.4rem, 3.2vw, 2.2rem);
+      line-height: 1.6; color: var(--offwhite);
+      max-width: 700px; margin: 0 auto 2rem; position: relative; z-index: 1;
+    }
+    .quote-section cite {
+      font-family: 'Inter', sans-serif; font-style: normal;
+      font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold);
+    }
+
+    /* PHILOSOPHY */
+    .phil-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    @media (max-width: 680px) { .phil-grid { grid-template-columns: 1fr; } }
+    .phil-card {
+      background: rgba(14,13,11,0.6); padding: 2.5rem 2rem;
+      border: 1px solid rgba(255,255,255,0.04);
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+    .phil-card:hover { border-color: var(--gold-dim); background: rgba(201,168,76,0.04); }
+    .phil-num { font-family: 'Cinzel', serif; font-size: 2.5rem; color: rgba(201,168,76,0.12); line-height: 1; margin-bottom: 1.2rem; }
+    .phil-title { font-family: 'Cinzel', serif; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em; color: var(--offwhite); text-transform: uppercase; margin-bottom: 1rem; }
+    .phil-text { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; line-height: 1.85; color: var(--dim); }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 6rem; align-items: start; }
+    @media (max-width: 680px) { .about-grid { grid-template-columns: 1fr; gap: 3rem; } }
+    .about-text h2 { font-family: 'Cinzel', serif; font-weight: 900; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: 0.04em; line-height: 1; color: var(--offwhite); margin-bottom: 2.5rem; }
+    .about-text p { font-family: 'Cormorant Garamond', serif; font-size: 1.12rem; line-height: 2; color: var(--text-body); margin-bottom: 1.5rem; }
+    .credentials { border-left: 1px solid var(--gold-dim); padding-left: 2rem; }
+    .cred { margin-bottom: 2.2rem; }
+    .cred-label { font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+    .cred-value { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; line-height: 1.6; color: var(--offwhite); }
+
+    /* FINAL CTA */
+    .final-cta {
+      background: linear-gradient(to bottom, #0e0d0b, #060606);
+      border-top: 1px solid var(--gold-dim);
+      text-align: center; padding: 10rem 2rem; position: relative; overflow: hidden;
+    }
+    .final-cta::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba(201,168,76,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .final-cta h2 {
+      font-family: 'Cinzel', serif; font-weight: 900;
+      font-size: clamp(2.5rem, 8vw, 6rem); letter-spacing: 0.06em;
+      line-height: 0.95; color: var(--offwhite); margin-bottom: 2rem; position: relative; z-index: 1;
+    }
+    .final-cta h2 span { color: var(--gold); }
+    .final-cta p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.3rem; color: var(--dim); margin-bottom: 3.5rem; position: relative; z-index: 1; }
+    .final-cta .cta-group { position: relative; z-index: 1; }
+
+    /* FOOTER */
+    footer { border-top: 1px solid rgba(255,255,255,0.05); padding: 3rem 2rem; text-align: center; }
+    footer p { font-size: 0.68rem; letter-spacing: 0.1em; color: rgba(122,118,112,0.5); }
+    footer a { color: var(--gold); text-decoration: none; opacity: 0.6; transition: opacity 0.2s; }
+    footer a:hover { opacity: 1; }
+
+    /* REVEAL */
+    .reveal { opacity:0; transform:translateY(28px); transition: opacity 0.9s ease, transform 0.9s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+    .reveal-delay-3 { transition-delay: 0.36s; }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <svg class="hero-roads" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="rf" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#c9a84c" stop-opacity="0"/>
+        <stop offset="60%" stop-color="#c9a84c" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#c9a84c" stop-opacity="0.06"/>
+      </linearGradient>
+      <radialGradient id="vp" cx="50%" cy="10%" r="25%">
+        <stop offset="0%" stop-color="#e8d5a0" stop-opacity="0.6"/>
+        <stop offset="100%" stop-color="#e8d5a0" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <polygon points="500,155 0,500 230,500" fill="url(#rf)" opacity="0.7"/>
+    <polygon points="500,155 1000,500 770,500" fill="url(#rf)" opacity="0.7"/>
+    <line x1="500" y1="155" x2="0" y2="500" stroke="#c9a84c" stroke-width="0.6" opacity="0.18"/>
+    <line x1="500" y1="155" x2="1000" y2="500" stroke="#c9a84c" stroke-width="0.6" opacity="0.18"/>
+    <line x1="500" y1="155" x2="160" y2="500" stroke="#c9a84c" stroke-width="0.3" opacity="0.1"/>
+    <line x1="500" y1="155" x2="840" y2="500" stroke="#c9a84c" stroke-width="0.3" opacity="0.1"/>
+    <ellipse cx="500" cy="155" rx="90" ry="45" fill="url(#vp)"/>
+    <circle cx="500" cy="155" r="6" fill="#fff8e0" opacity="0.75"/>
+    <circle cx="500" cy="155" r="2.5" fill="#ffffff" opacity="0.95"/>
+  </svg>
+  <div class="hero-light"></div>
+  <div class="hero-content">
+    <p class="hero-tagline">No excuses. No shortcuts.</p>
+    <h1 class="hero-title">NOBODY<br><span class="gold-line">IS COMING</span></h1>
+    <div class="hero-subtitle"><span>40 Rules and Truths for Life</span></div>
+    <p class="hero-author">KJ Robert</p>
+    <div class="cta-group">
+      <a href="https://www.amazon.com" target="_blank" class="btn btn-primary">Get the Book — $9.99</a>
+      <a href="#about" class="btn btn-ghost">About the Author</a>
+    </div>
+  </div>
+  <div class="scroll-down">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<div style="background:var(--near-black);border-top:1px solid rgba(255,255,255,0.04);">
+  <div class="section-wrap">
+    <div class="section-label reveal">The Book</div>
+    <div class="book-grid reveal">
+      <div>
+        <img src="cover.jpg" alt="Nobody Is Coming — KJ Robert" class="book-cover-img"/>
+      </div>
+      <div class="book-info">
+        <h2>NOBODY<br><em>IS COMING</em></h2>
+        <div class="book-sub">40 Rules and Truths for Life</div>
+        <p class="book-desc">Nobody is coming to save you. Nobody is coming to hand you the life you want. <strong>That's not cynicism — that's the most liberating truth you'll ever hear.</strong></p>
+        <p class="book-desc">Drawing on two decades in military reconnaissance and commercial aviation, KJ Robert delivers 40 rules stripped of comfort and full of clarity. This is not a self-help book. This is a field manual for people who are done making excuses and ready to move.</p>
+        <div class="book-meta">
+          <div class="meta-item">
+            <div class="meta-label">Rules</div>
+            <div class="meta-value">40</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Format</div>
+            <div class="meta-value">Kindle Ebook</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-label">Price</div>
+            <div class="meta-value">$9.99</div>
+          </div>
+        </div>
+        <div class="cta-group" style="justify-content:flex-start;">
+          <a href="https://www.amazon.com" target="_blank" class="btn btn-primary">Buy on Amazon</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUOTE -->
+<div class="quote-section">
+  <blockquote class="reveal">"The moment you stop waiting for someone to come is the moment your life actually begins."</blockquote>
+  <cite class="reveal reveal-delay-1">KJ Robert — Nobody Is Coming</cite>
+</div>
+
+<!-- PHILOSOPHY -->
+<div style="background:var(--near-black);">
+  <div class="section-wrap" style="border-top:1px solid rgba(255,255,255,0.04);">
+    <div class="section-label reveal">The Philosophy</div>
+    <div class="phil-grid">
+      <div class="phil-card reveal">
+        <div class="phil-num">01</div>
+        <div class="phil-title">Wake Up</div>
+        <p class="phil-text">Stop sleepwalking through your own life. The first step is brutal honesty — about where you are, what you've accepted, and what you've been avoiding.</p>
+      </div>
+      <div class="phil-card reveal reveal-delay-1">
+        <div class="phil-num">02</div>
+        <div class="phil-title">Take Control</div>
+        <p class="phil-text">Ownership is not a mindset. It's a daily practice. Every decision, every consequence — yours. That's not a burden. That's freedom.</p>
+      </div>
+      <div class="phil-card reveal reveal-delay-2">
+        <div class="phil-num">03</div>
+        <div class="phil-title">Build Forward</div>
+        <p class="phil-text">Mental strength is built in motion, not in preparation. You don't think your way to courage. You act your way there — one rule at a time.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about" style="background:var(--black);border-top:1px solid rgba(255,255,255,0.04);">
+  <div class="section-wrap">
+    <div class="section-label reveal">The Author</div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <h2>KJ ROBERT</h2>
+        <p>KJ Robert spent his twenties in military reconnaissance — operating in environments where clarity of thought and speed of decision were not virtues but survival requirements. He then spent the next decade in the cockpit of commercial aircraft, where the same rules applied at 37,000 feet.</p>
+        <p>This book was not written for an audience. It was written as a legacy — for his daughters, and for anyone who has spent too long waiting for permission to live their life on their own terms.</p>
+        <p><em style="color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1.1rem;">"I didn't write this because I had all the answers. I wrote it because I paid for them."</em></p>
+      </div>
+      <div class="credentials reveal reveal-delay-1">
+        <div class="cred">
+          <div class="cred-label">Background</div>
+          <div class="cred-value">Military Reconnaissance Officer</div>
+        </div>
+        <div class="cred">
+          <div class="cred-label">Current Role</div>
+          <div class="cred-value">Commercial Airline Captain & Safety Manager</div>
+        </div>
+        <div class="cred">
+          <div class="cred-label">Based in</div>
+          <div class="cred-value">Dubai, UAE</div>
+        </div>
+        <div class="cred">
+          <div class="cred-label">Contact</div>
+          <div class="cred-value"><a href="mailto:contact@kjrobert.com" style="color:var(--gold);text-decoration:none;">contact@kjrobert.com</a></div>
+        </div>
+        <div class="cred">
+          <div class="cred-label">Follow</div>
+          <div class="cred-value">
+            <a href="https://instagram.com/kjrobert" target="_blank" style="color:var(--gold);text-decoration:none;margin-right:1rem;">Instagram</a>
+            <a href="https://tiktok.com/@kjrobert" target="_blank" style="color:var(--gold);text-decoration:none;">TikTok</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<div class="final-cta">
+  <h2 class="reveal">NOBODY<br><span>IS COMING.</span></h2>
+  <p class="reveal reveal-delay-1">So you'd better get moving.</p>
+  <div class="cta-group reveal reveal-delay-2">
+    <a href="https://www.amazon.com" target="_blank" class="btn btn-primary">Get the Book on Amazon</a>
+    <a href="mailto:contact@kjrobert.com" class="btn btn-ghost">Get in Touch</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 KJ Robert — <a href="mailto:contact@kjrobert.com">contact@kjrobert.com</a></p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
